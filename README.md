@@ -1,8 +1,8 @@
 # 💾 nelos
 
-**nelos** (Not Even Losing Operating System) is a hobby x86 operating system kernel built from scratch for learning purposes.
+**NelOS** — named after Nelson (yeah, that's me), but standing for **Nothing Ever Loads Operating System**.
 
-The goal is simple: understand how a computer really works — from boot sectors and GDT/IDT to drivers, memory management, and maybe one day… running **Doom**. 🎮
+It's a hobby x86 operating system kernel built from scratch for learning purposes. The name is a joke, but the effort is real: understand how a computer really works — from boot sectors and GDT/IDT to drivers, memory management, and maybe one day… running **Doom**. 🎮
 
 ---
 
