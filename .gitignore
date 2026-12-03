@@ -1,0 +1,20 @@
+# Build directory
+build/
+
+# Object files
+*.o
+
+# Kernel / binaries
+*.elf
+*.bin
+
+# ISO images
+*.iso
+
+# Temporary / editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+.DS_Store
