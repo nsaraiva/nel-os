@@ -16,6 +16,22 @@ multiboot2_start:
     .long 8
 multiboot2_end:
 
+.section .rodata
+gdt_start:
+    # null desccriptor
+    .quad 0x0000000000000000
+
+    # code segment: base 0, limit 4GB, executable, ring 0
+    .quad 0x00CF9A000000FFFF
+
+    # data segment: base 0, limit 4GB, read/write, ring 0
+    .quad 0x00CF92000000FFFF
+gdt_end:
+
+gdt_descriptor:
+    .word gdt_end - gdt_start - 1   # limit
+    .long gdt_start                 # base
+
 .section .text
 .global _start
 .extern kernel_main
@@ -25,7 +41,14 @@ _start:
     mov $stack_top, %esp
     xor %ebp, %ebp
 
-    call kernel_main
+    lgdt gdt_descriptor             # 1) load the GDT
+
+    mov $0x10, %ax                  # 2) data selector (index 2)
+    mov %ax, %ds
+    mov %ax, %es
+
+    mov %ax, %ss
+    ljmp $0x08, $kernel_main        # 3) reload CS and jump to C
 
 .hang:
     hlt
